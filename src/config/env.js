@@ -17,6 +17,7 @@ export const env = {
 
   SUPABASE: {
     SERVICE_KEY: process.env.DATABASE_SERVICE_KEY,
+    DATABASE_URL: process.env.SUPABASE_URL,
   },
 
   NEONDB: {

@@ -19,7 +19,7 @@ async function syncInvoices() {
   const invoiceTableName = env.LARK.TABLE_INVOICES_NAME;
   const tableInvoiceDetailName = env.LARK.TABLE_INVOICES_DETAIL_NAME;
   const invoiceFieldFilterDate = "Ngày thanh toán";
-  const excludeUpdateField = "Giá vốn";
+  const excludeUpdateField = ["Giá vốn", "Ghi chú"];
 
   console.time("syncInvoices");
   await sync.syncInvoicesToLark(
@@ -39,8 +39,8 @@ async function syncInvoices() {
 }
 
 syncInvoices();
-// syncInvoices: 2:55.240 (m:ss.mmm) ~ chunkSize = 0 
-// syncInvoices: 2:12.304 (m:ss.mmm) ~ chunkSize = 6 - retryDelay = 2000 
-// syncInvoices: 2:11.994 (m:ss.mmm) ~ chunkSize = 6 - retryDelay = 500 
+// syncInvoices: 2:55.240 (m:ss.mmm) ~ chunkSize = 0
+// syncInvoices: 2:12.304 (m:ss.mmm) ~ chunkSize = 6 - retryDelay = 2000
+// syncInvoices: 2:11.994 (m:ss.mmm) ~ chunkSize = 6 - retryDelay = 500
 // syncInvoices: 2:30.936 (m:ss.mmm) ~ chunkSize = 10 - retryDelay = 2000
 // syncInvoices: 1:46.973 (m:ss.mmm) ~ chunkSize = 10 - retryDelay = 500

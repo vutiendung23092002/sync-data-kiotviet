@@ -118,8 +118,14 @@ export async function syncDataToLarkBaseFilterDate(
       const mapped = utils.mapFieldsToLark(r, fieldMap, typeMap).fields;
 
       // ⭐ BLOCK FIELD ĐƯỢC KHAI BÁO TẠI OPTIONS
-      if (excludeUpdateField && mapped[excludeUpdateField] !== undefined) {
-        delete mapped[excludeUpdateField];
+      const excludeUpdateFields = Array.isArray(excludeUpdateField)
+        ? excludeUpdateField
+        : [excludeUpdateField].filter(Boolean);
+
+      for (const field of excludeUpdateFields) {
+        if (mapped[field] !== undefined) {
+          delete mapped[field];
+        }
       }
 
       return {

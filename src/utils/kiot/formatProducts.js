@@ -6,7 +6,7 @@ function getPriceByBookName(priceBooks = [], name) {
   );
 }
 
-export function formartProducts(products = []) {
+export function formatProducts(products = []) {
   return products.map((item) => {
     const priceBooks = item?.priceBooks ?? [];
     const inventories = item?.inventories?.[0] ?? {};
@@ -21,12 +21,12 @@ export function formartProducts(products = []) {
 
       inventories_cost: inventories?.cost ?? "",
       inventories_onHand: inventories?.onHand ?? "",
-
-      dealer_price: getPriceByBookName(priceBooks, "Đại Lý"),
-      distribution_price: getPriceByBookName(priceBooks, "Phân Phối"),
-      facebook_price: getPriceByBookName(priceBooks, "Giá FB"),
-      tmdt_price: getPriceByBookName(priceBooks, "Giá sàn TMDT"),
-      ctv_price: getPriceByBookName(priceBooks, "Bảng giá CTV"),
+      // Giá Cost dành cho sale đã điều chỉnh; giá vốn gốc là inventories_cost.
+      cost_price: getPriceByBookName(priceBooks, "1 Giá Cost"),
+      facebook_price: getPriceByBookName(priceBooks, "2 Giá FB"),
+      distribution_price: getPriceByBookName(priceBooks, "3 Phân Phối"),
+      dealer_price: getPriceByBookName(priceBooks, "4 Đại Lý"),
+      ctv_price: getPriceByBookName(priceBooks, "5 Bảng giá CTV"),
 
       is_active: item?.isActive == true ? "Đang bán" : "Ngừng bán",
       has_variants: item?.hasVariants == true ? "Có" : "Không",

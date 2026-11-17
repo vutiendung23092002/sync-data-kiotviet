@@ -5,7 +5,7 @@ import {
 import {
   writeJsonFile,
   vnTimeToUTCTimestampMiliseconds,
-  formartProducts,
+  formatProducts,
   PRODUCT_FIELD_MAP,
   PRODUCT_TYPE_MAP,
   PRODUCT_UI_TYPE_MAP,
@@ -29,7 +29,7 @@ export async function syncProductsToLark(
 
   writeJsonFile("./src/data/products.json", products);
 
-  const productFormarted = formartProducts(products);
+  const formattedProducts = formatProducts(products);
 
   const ONE_DAY = 24 * 60 * 60 * 1000;
   const timestampFrom = vnTimeToUTCTimestampMiliseconds(from) - ONE_DAY;
@@ -40,7 +40,7 @@ export async function syncProductsToLark(
     baseId,
     {
       tableName: tableProductName,
-      records: productFormarted,
+      records: formattedProducts,
       fieldMap: PRODUCT_FIELD_MAP,
       typeMap: PRODUCT_TYPE_MAP,
       uiType: PRODUCT_UI_TYPE_MAP,
